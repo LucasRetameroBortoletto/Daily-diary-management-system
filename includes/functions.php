@@ -49,6 +49,7 @@ function deleteNote($conexao, $id) {
             window.location.href = "/app/select.php";
           </script>';
     exit();
+    }
 }
 
 function createNote($conexao, $title, $note) {
@@ -57,6 +58,5 @@ function createNote($conexao, $title, $note) {
         $stmt  -> bindParam(":title",$title);
         $stmt -> bindParam(":note", $note);
         $stmt -> execute();
-}
 }
 ?>

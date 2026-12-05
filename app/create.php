@@ -1,5 +1,6 @@
 <?php require_once __DIR__ . '/../database/config.php';?>
 <?php require_once __DIR__ . '/../login/verifica_user.php'; ?>
+<?php require_once __DIR__ . '/../includes/functions.php'; ?>
 <?php 
 
 $title = $_POST['title'] ?? '';
@@ -8,30 +9,23 @@ $erros = []; //zera e cria a array erros
 $sucesso = '';
 
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
-        
-
         $title = trim((string) $title);
         $note = trim((string) $note);
 
             //Verificação de possiveis erros
             if(mb_strlen($title) < 3 || mb_strlen($title) > 120) {
-            $erros[] = "Adicione um titulo válido"; 
-            
+                $erros[] = "Adicione um titulo válido"; 
             }
-
-            if(mb_strlen($note) < 1) {
-            $erros[] = "Adicione uma nota";
+            if(mb_strlen($note) < 2) {
+                $erros[] = "Adicione uma nota";
             }
-    
         if(empty($erros)) {
             try {
                 createNote($conexao, $title, $note);
                 $sucesso = 'Nota add com sucesso';
             }catch (PDOException $e) {
-                $erros[] = "O banco de dados não conseguiu registrar a nota: " . $e->getMessage();
-                
-            }
-            
+                $erros[] = "O banco de dados não conseguiu registrar a nota: " . $e->getMessage();    
+            }        
         }
 }
 ?>
@@ -43,7 +37,6 @@ $sucesso = '';
     <title>Create</title>
 </head>
 <body>
-
     <p>Adicionar nota: </p>
     <?php foreach ($erros as $erro): ?>
         <p><?= htmlspecialchars($erro) ?></p>
@@ -56,7 +49,6 @@ $sucesso = '';
     <form action="" method="POST">
     <label for="title">Titulo</label>
     <input type="text" name="title" id="title" value="<?= htmlspecialchars($title); ?>" required>
-
     <label for="note">Nota: </label>
     <input type="text" name="note" id="note" value="<?= htmlspecialchars($note); ?>"
     required>
