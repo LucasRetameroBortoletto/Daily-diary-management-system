@@ -62,11 +62,7 @@ $sucesso = '';
                 $erros[] = "Não foi possivel encontrar este id:" . $id;
         } else {
             try {
-            $sql = "SELECT id, title, note FROM diary WHERE id = :id"; 
-            $stmt = $conexao -> prepare($sql);
-            $stmt -> bindParam(":id",$id);
-            $stmt -> execute();
-            $noteGet = $stmt -> fetch(PDO::FETCH_ASSOC);
+            $noteGet = updateNote($conexao, $id);
 
             $title = $noteGet['title'];
             $note = $noteGet['note'];

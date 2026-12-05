@@ -77,4 +77,13 @@ function selectAllNotes($conexao){
     $notes = $stmt -> fetchAll(PDO::FETCH_ASSOC);
     return $notes;
 }
+
+function updateNote($conexao, $id) {
+        $sql = "SELECT id, title, note FROM diary WHERE id = :id"; 
+        $stmt = $conexao -> prepare($sql);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
+        $noteGet = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $noteGet;
+}
 ?>
