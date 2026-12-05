@@ -3,17 +3,20 @@
 
 //Função para verificar se um id é existente ou não 
 function checkId ($conexao, $id) {
-
     $sql = "SELECT EXISTS ( SELECT 1 FROM diary WHERE id = :id)";
-
     $stmt = $conexao -> prepare($sql);
-
     $stmt -> bindParam(":id",$id);
-
     $stmt -> execute();
-
     $check = (bool) $stmt->fetchColumn();
-
     return $check;
+}
+
+function checkUser ($conexao, $username) {
+    $sql = "SELECT id, password, username FROM users WHERE username = :username";
+    $stmt = $conexao -> prepare($sql);
+    $stmt -> bindParam(":username", $username);
+    $stmt -> execute();
+    $user = $stmt -> fetch(PDO::FETCH_ASSOC);
+    return $user; //retorna false caso não exista
 }
 ?>
