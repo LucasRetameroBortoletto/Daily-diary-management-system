@@ -1,14 +1,10 @@
 <?php 
     require_once __DIR__ . '/../login/verifica_user.php';
     require_once __DIR__ . '/../database/config.php';
+    require_once __DIR__ . '/../includes/functions.php';
 
     try {
-    $sql = "SELECT * FROM diary";
-    $stmt = $conexao -> query($sql);
-    $stmt ->execute();
-
-    $notes = $stmt -> fetchAll(PDO::FETCH_ASSOC);
-
+        $notes = selectAllNotes($conexao);
     } catch (PDOException $e) {
         echo "O banco de dados não conseguiu executar o pedido : " . $e->getMessage();
     } 

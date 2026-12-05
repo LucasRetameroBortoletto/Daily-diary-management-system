@@ -68,4 +68,13 @@ function selectWhereNote($conexao, $id) {
         $note = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $note;
 }
+
+function selectAllNotes($conexao){
+    $sql = "SELECT * FROM diary";
+    $stmt = $conexao -> query($sql);
+    $stmt ->execute();
+
+    $notes = $stmt -> fetchAll(PDO::FETCH_ASSOC);
+    return $notes;
+}
 ?>
