@@ -38,6 +38,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login</title>
 </head>
 <body>
+    <h1>Logar usuário</h1>
     <?php foreach ($erros as $e): ?>
         <p><?= htmlspecialchars($e) ?></p>
     <?php endforeach; ?>

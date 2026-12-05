@@ -24,6 +24,7 @@
 <body>
     <h1>Daily diary management system </h1>
     <h2> <a href="/app/create.php">Adicionar nota</a> </h2>
+    <h2> <a href="/index.php">Voltar para home</a> </h2>
     <h3>Notas: </h3>
 
 

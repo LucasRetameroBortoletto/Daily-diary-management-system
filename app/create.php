@@ -76,6 +76,8 @@ $sucesso = '';
         <br><br>
         <a href="/app/select.php">Voltar para notas</a>
     <?php endif; ?>
+    <br><br>
+    <a href="/index.php">Voltar para home</a>
 </body>
 </html>
 

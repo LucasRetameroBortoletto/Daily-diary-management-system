@@ -73,6 +73,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" name="password" id="password" value="<?= htmlspecialchars($password); ?>" required>
         
         <button type="submit">Cadastrar</button>
+        <br><br>
+        <a href="/index.php">Voltar para home</a>
     </form>
 </body>
 </html>
