@@ -12,7 +12,7 @@ $username = trim($username);
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $checkUser = checkUser($conexao, $username);
 
-    if(!$checkUser) {
+    if(!$checkUser) { //testa se o usuario existe
         $erros[] = "Usuário ou senha incorretos";
     } else {
         $hash_password = $checkUser['password'];

@@ -25,27 +25,7 @@ $erros = [] ;
 
 <?php
 if(empty($erros)) {
-
-    try {
-    $sql = "DELETE FROM diary WHERE id = :id ";
-    $stmt = $conexao -> prepare($sql);
-    $stmt -> bindParam(":id", $id);
-    $stmt -> execute();
-
-    echo '<script>
-            alert("Nota excluída com sucesso");
-            window.location.href = "/app/select.php";
-          </script>';
-    exit();
-} catch (PDOException $e) {
-    $mensagem = "O banco de dados não conseguiu excluir a nota: " . $e->getMessage();
-
-    echo '<script>
-            alert(' . json_encode($mensagem) . ');
-            window.location.href = "/app/select.php";
-          </script>';
-    exit();
-}
+    deleteNote($conexao, $id);
 }
 
 ?>
