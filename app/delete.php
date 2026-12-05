@@ -3,7 +3,7 @@
 <?php require_once __DIR__ . '/../login/verifica_user.php'; ?>
 <?php 
 
-$id = $_POST['id'];
+$id = $_POST['id'] ?? '';
 
 $erros = [] ;
 

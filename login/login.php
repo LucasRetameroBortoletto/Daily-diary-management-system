@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hash_password = $checkUser['password'];
 
         if(password_verify($password, $hash_password)) {
-            unset($password); unset($username);
+            $password=''; $username='';
             $_SESSION['user_info'] = $checkUser;
             header("Location: /index.php");
             exit();

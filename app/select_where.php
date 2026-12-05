@@ -39,7 +39,7 @@ if(empty($erros)) {
     <span>id: <?= htmlspecialchars($note['id']); ?></span>
     <a href="/app/select.php">Voltar para notas</a>
     <h1><?= htmlspecialchars($note['title']); ?></h1>
-    <p> <?= htmlspecialchars($note['note']); ?></p>
+    <p> <?= nl2br(htmlspecialchars($note['note'])); ?></p>
     <?php endif; ?>
 
 </body>

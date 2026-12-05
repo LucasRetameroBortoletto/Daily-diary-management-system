@@ -57,7 +57,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
 
     <?php if(!empty($sucesso)): ?>
         <p><?= htmlspecialchars($sucesso); ?></p>
-        <?php unset($novaSenha1);unset($senhaAtual);unset($novaSenha2); ?>
+        <?php $senhaAtual='';$novaSenha1='';$novaSenha2=''; ?>
     <?php endif; ?>
     <form action="" method="POST">
     <label for="senhaAtual" id="senhaAtual">Senha atual</label>

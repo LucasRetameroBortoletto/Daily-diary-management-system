@@ -15,7 +15,7 @@ diary {
 users {
     id INT pk
     password VARCHAR(255)
-    username VARCHAR(120)
+    username VARCHAR(255)
 }
 
 ```

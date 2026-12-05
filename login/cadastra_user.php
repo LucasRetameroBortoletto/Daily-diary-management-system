@@ -44,10 +44,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 } 
-
 ?>
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -61,7 +58,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p><?= htmlspecialchars($e) ?></p>
     <?php endforeach; ?>
     <?php if(!empty($sucesso)): ?>
-        <?php unset($erros); ?>
+        <?php $password='';$username=''; ?>
         <p><?= htmlspecialchars($sucesso); ?></p>
         <a href="/login/login.php">Ir para login</a>
     <?php endif; ?>

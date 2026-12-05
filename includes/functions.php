@@ -70,9 +70,8 @@ function selectWhereNote($conexao, $id) {
 }
 
 function selectAllNotes($conexao){
-    $sql = "SELECT * FROM diary";
+    $sql = "SELECT * FROM diary ORDER BY id";
     $stmt = $conexao -> query($sql);
-    $stmt ->execute();
 
     $notes = $stmt -> fetchAll(PDO::FETCH_ASSOC);
     return $notes;

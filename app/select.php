@@ -3,6 +3,7 @@
     require_once __DIR__ . '/../database/config.php';
     require_once __DIR__ . '/../includes/functions.php';
 
+$notes = [];
     try {
         $notes = selectAllNotes($conexao);
     } catch (PDOException $e) {
@@ -28,7 +29,7 @@
         <hr>
         <p>ID: <?= htmlspecialchars($n['id']); ?></p>
         <p>Titulo: <?= htmlspecialchars($n['title']); ?></p>
-        <p>Nota: <?= mb_strimwidth($n['note'], 0 , 50 , "..."); ?></p>
+        <p>Nota: <?= htmlspecialchars(mb_strimwidth($n['note'], 0 , 50 , "...")); ?></p>
         <form action="/app/delete.php" method="post">
             <input type="hidden" name="id" value="<?= htmlspecialchars($n['id']); ?>">
             <button type="submit" onclick="return window.confirm('Deseja memo excluir essa nota?')">Excluir</button>
