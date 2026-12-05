@@ -2,7 +2,7 @@
 
     session_start();
 
-    //rename the file in "database" to "config.php" and fill in the database credentials below
+    //renomeie o arquivo em "database" para config.php e preencha com as credenciais do banco abaixo
 
     $host = '';
     $pass = '';

@@ -35,7 +35,7 @@ $sucesso = '';
                 // exit();
                 $sucesso = 'Nota add com sucesso';
             } catch (PDOException $e) {
-                $erros[] = "O banco de dados não conseguiu registrar a nota: " .       $e->getMessage();
+                $erros[] = "O banco de dados não conseguiu registrar a nota: " . $e->getMessage();
                 
             }
             

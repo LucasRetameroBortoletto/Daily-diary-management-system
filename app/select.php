@@ -27,7 +27,7 @@
         <p>Titulo: <?= htmlspecialchars($n['title']); ?></p>
         <p>Nota: <?= mb_strimwidth($n['note'], 0 , 30 , "..."); ?></p>
         <form action="/app/delete.php" method="post">
-            <input type="hidden" name="id" value="<?php $n['id'] ?>">
+            <input type="hidden" name="id" value="<?= htmlspecialchars($n['id']); ?>">
             <button type="submit">Excluir</button>
         </form>
         <a href="/app/select_where.php/<?= htmlspecialchars($n['id']); ?>" >Ver nota</a>
