@@ -50,8 +50,7 @@ $sucesso = '';
     <label for="title">Titulo</label>
     <input type="text" name="title" id="title" value="<?= htmlspecialchars($title); ?>" required>
     <label for="note">Nota: </label>
-    <input type="text" name="note" id="note" value="<?= htmlspecialchars($note); ?>"
-    required>
+    <textarea name="note" rows="5" required><?= htmlspecialchars($note) ?></textarea>
 
     <button type="submit">Enviar</button>
 

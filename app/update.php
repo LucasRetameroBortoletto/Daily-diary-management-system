@@ -34,18 +34,9 @@ $sucesso = '';
 
     
         if(empty($erros)) {
-            $sql = "UPDATE diary SET title = :title, note = :note WHERE id = :id";
-
-            $stmt = $conexao ->prepare($sql);
-
-            $stmt  -> bindParam(":title",$title);
-            $stmt -> bindParam(":note", $note);
-            $stmt -> bindParam(":id",$id);
 
             try {
-                $stmt -> execute();
-                // header("Location/"); //futuramente etrara em outra tela para ver a nota em tela cheia
-                // exit();
+                updateNote($conexao, $id, $note, $title);
                 $sucesso = 'Nota editada com sucesso';
             } catch (PDOException $e) {
                 $erros[] = "O banco de dados não conseguiu editar a nota: " .       $e->getMessage();
@@ -62,7 +53,11 @@ $sucesso = '';
                 $erros[] = "Não foi possivel encontrar este id:" . $id;
         } else {
             try {
-            $noteGet = updateNote($conexao, $id);
+            $sql = "SELECT id, title, note FROM diary WHERE id = :id"; 
+            $stmt = $conexao -> prepare($sql);
+            $stmt -> bindParam(":id",$id);
+            $stmt -> execute();
+            $noteGet = $stmt -> fetch(PDO::FETCH_ASSOC);
 
             $title = $noteGet['title'];
             $note = $noteGet['note'];
@@ -99,8 +94,7 @@ $sucesso = '';
     <input type="text" name="title" id="title" value="<?= htmlspecialchars($title); ?>" required>
 
     <label for="note">Nota: </label>
-    <input type="text" name="note" id="note" value="<?= htmlspecialchars($note); ?>"
-    required>
+    <textarea name="note" rows="5" required><?= htmlspecialchars($note) ?></textarea>
 
     <button type="submit">Enviar</button>
 
