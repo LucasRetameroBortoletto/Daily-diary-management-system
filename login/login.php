@@ -7,20 +7,23 @@ $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 $erros = [];
 
-
+$username = trim($username);
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $checkUser = checkUser($conexao, $username);
 
     if(!$checkUser) {
-        $erros[] = "Este usuário não existe!!";
+        $erros[] = "Usuário ou senha incorretos";
     } else {
-        if($checkUser['password'] == $password) {
+        $hash_password = $checkUser['password'];
+
+        if(password_verify($password, $hash_password)) {
             unset($password); unset($username);
             $_SESSION['user_info'] = $checkUser;
             header("Location: /index.php");
+            exit();
         } else {
-            $erros[] = "A senha está incorreta!!";
+            $erros[] = "Usuário ou senha incorretos";
         }
     }
 }
@@ -36,14 +39,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <?php foreach ($erros as $e): ?>
-        <p><?= $e ?></p>
+        <p><?= htmlspecialchars($e) ?></p>
     <?php endforeach; ?>
     <form action="" method="POST">
         <label for="username" id="username" name="username">Username: </label>
-            <input type="text" name="username" id="username" value="<?= $_POST['username']; ?>">
+            <input type="text" name="username" id="username" value="<?= htmlspecialchars($username); ?>" required>
         
         <label for="password" name="password" id="password">Password: </label>
-            <input type="password" name="password" id="password" value="<?= $_POST['password']; ?>">
+            <input type="password" name="password" id="password" value="<?= htmlspecialchars($password); ?>" required>
         
         <button type="submit">Logar</button>
     </form>
