@@ -24,14 +24,10 @@ $sucesso = '';
             }
     
         if(empty($erros)) {
-           try {
-                $sql = "INSERT INTO diary (title,note) VALUES (:title, :note)";
-                $stmt = $conexao ->prepare($sql);
-                $stmt  -> bindParam(":title",$title);
-                $stmt -> bindParam(":note", $note);
-                $stmt -> execute();
+            try {
+                createNote($conexao, $title, $note);
                 $sucesso = 'Nota add com sucesso';
-            } catch (PDOException $e) {
+            }catch (PDOException $e) {
                 $erros[] = "O banco de dados não conseguiu registrar a nota: " . $e->getMessage();
                 
             }

@@ -50,5 +50,13 @@ function deleteNote($conexao, $id) {
           </script>';
     exit();
 }
+
+function createNote($conexao, $title, $note) {
+        $sql = "INSERT INTO diary (title,note) VALUES (:title, :note)";
+        $stmt = $conexao ->prepare($sql);
+        $stmt  -> bindParam(":title",$title);
+        $stmt -> bindParam(":note", $note);
+        $stmt -> execute();
+}
 }
 ?>
