@@ -1,5 +1,5 @@
 <?php require_once __DIR__ . '/../database/config.php';?>
-
+<?php require_once __DIR__ . '/../login/verifica_user.php'; ?>
 <?php 
 
 $title = $_POST['title'] ?? '';

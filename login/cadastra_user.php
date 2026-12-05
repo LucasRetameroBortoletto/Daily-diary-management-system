@@ -4,6 +4,8 @@ require_once __DIR__ . '/../database/config.php';
 
 require_once __DIR__ . '/../includes/functions.php';
 
+require_once __DIR__ . '/../login/verifica_user.php';
+
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 $erros = [];

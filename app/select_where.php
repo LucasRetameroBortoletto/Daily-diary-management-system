@@ -1,6 +1,7 @@
 <?php 
 require_once __DIR__ . '/../database/config.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../login/verifica_user.php';
 
 $id = $_GET['id'] ?? '';
 $erros = [];

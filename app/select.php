@@ -1,5 +1,5 @@
 <?php 
-
+    require_once __DIR__ . '/../login/verifica_user.php';
     require_once __DIR__ . '/../database/config.php';
 
     try {
