@@ -4,13 +4,13 @@
 <?php 
 
 $id = $_GET['id'];
-$title = $_POST['title'] ?? '';
-$note = $_POST['note'] ?? '';
+
 $erros = []; //zera e cria a array erros
 $sucesso = '';
 
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
-        
+        $title = $_POST['title'] ?? '';
+        $note = $_POST['note'] ?? '';
 
         $title = trim((string) $title);
         $note = trim((string) $note);
@@ -26,13 +26,10 @@ $sucesso = '';
             }
 
             if(!filter_var($id , FILTER_VALIDATE_INT)) {
-            $erros[] = "Este id não é válido";
+                $erros[] = "Este id não é válido (string,float...) . $id;";
             } else if(!checkId($conexao, $id)) {
-                $erros[] = "Não é possivel editar uma nota inexistente";
-            }
-
-            
-
+                $erros[] = "Não foi possivel encontrar este id:" . $id;
+}
 
     
         if(empty($erros)) {
@@ -56,6 +53,28 @@ $sucesso = '';
             
         }
 }
+        //Ao abrir a pagina
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            if(!filter_var($id , FILTER_VALIDATE_INT)) {
+                $erros[] = "Este id não é válido (string,float...) ". $id;
+            } else if(!checkId($conexao, $id)) {
+                $erros[] = "Não foi possivel encontrar este id:" . $id;
+        } else {
+            try {
+            $sql = "SELECT id, title, note FROM diary WHERE id = :id"; 
+            $stmt = $conexao -> prepare($sql);
+            $stmt -> bindParam(":id",$id);
+            $stmt -> execute();
+            $noteGet = $stmt -> fetch(PDO::FETCH_ASSOC);
+
+            $title = $noteGet['title'];
+            $note = $noteGet['note'];
+            } catch (PDOException $e) {
+                $erros[] = "O banco de dados não conseguiu editar a nota: " . $e->getMessage();
+            }
+        }
+            
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -65,14 +84,19 @@ $sucesso = '';
     <title>Update</title>
 </head>
 <body>
-
-    <p>Adicionar nota: </p>
+ 
+    <p>Editar nota: </p>
     <?php foreach ($erros as $erro): ?>
         <p><?= htmlspecialchars($erro) ?></p>
         <?php endforeach; ?>
+    <?php if(!empty($erros)): ?>
+        <a href="/app/select.php">Voltar para notas</a>
+    <?php endif; ?>
     <?php if(!empty($sucesso)): ?>
     <p><?= $sucesso; ?></p>
+    <a href="/app/select.php">Voltar para notas</a>
     <?php endif; ?>
+    <p>id: <?= htmlspecialchars($id) ?></p>
     <form action="" method="POST">
     <label for="title">Titulo</label>
     <input type="text" name="title" id="title" value="<?= htmlspecialchars($title); ?>" required>
@@ -84,6 +108,11 @@ $sucesso = '';
     <button type="submit">Enviar</button>
 
     </form>
+
+    <?php if(empty($erros) && empty($sucesso)): ?>
+        <br><br>
+        <a href="/app/select.php">Voltar para notas</a>
+    <?php endif; ?>
 </body>
 </html>
 

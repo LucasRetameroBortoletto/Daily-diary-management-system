@@ -56,7 +56,9 @@ $sucesso = '';
         <p><?= htmlspecialchars($erro) ?></p>
         <?php endforeach; ?>
     <?php if(!empty($sucesso)): ?>
-    <p><?= $sucesso; ?></p>
+    <p><strong><?= $sucesso; ?></strong></p>
+    <a href="/app/select.php">Voltar para notas</a>
+    <br><br>
     <?php endif; ?>
     <form action="" method="POST">
     <label for="title">Titulo</label>
@@ -69,6 +71,11 @@ $sucesso = '';
     <button type="submit">Enviar</button>
 
     </form>
+
+    <?php if(empty($erros) && empty($sucesso)): ?>
+        <br><br>
+        <a href="/app/select.php">Voltar para notas</a>
+    <?php endif; ?>
 </body>
 </html>
 

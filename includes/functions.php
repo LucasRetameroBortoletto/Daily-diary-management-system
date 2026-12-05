@@ -17,6 +17,6 @@ function checkUser ($conexao, $username) {
     $stmt -> bindParam(":username", $username);
     $stmt -> execute();
     $user = $stmt -> fetch(PDO::FETCH_ASSOC);
-    return $user; //retorna false caso não exista
+    return $user; // fetch retorna false caso não exista
 }
 ?>
