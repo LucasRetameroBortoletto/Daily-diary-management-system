@@ -14,12 +14,12 @@ $sucesso = '';
         $note = trim((string) $note);
 
             //Verificação de possiveis erros
-            if(mb_strlen($title, 'UTF-8') < 3 || mb_strlen($title, 'UTF-8') > 120) {
+            if(mb_strlen($title) < 3 || mb_strlen($title) > 120) {
             $erros[] = "Adicione um titulo válido"; 
             
             }
 
-            if(mb_strlen($note, 'UTF-8') < 1) {
+            if(mb_strlen($note) < 1) {
             $erros[] = "Adicione uma nota";
             }
     
