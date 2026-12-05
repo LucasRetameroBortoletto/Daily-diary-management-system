@@ -19,4 +19,13 @@ function checkUser ($conexao, $username) {
     $user = $stmt -> fetch(PDO::FETCH_ASSOC);
     return $user; // fetch retorna false caso não exista
 }
+
+function fetchPassword($conexao, $id) {
+    $sql = "SELECT password FROM users WHERE id = :id";
+    $stmt = $conexao -> prepare($sql);
+    $stmt -> bindParam(":id",$id);
+    $stmt -> execute();
+    $passwordCheck = $stmt -> fetch(PDO::FETCH_ASSOC);
+    return $passwordCheck['password'] ?? false;
+}
 ?>

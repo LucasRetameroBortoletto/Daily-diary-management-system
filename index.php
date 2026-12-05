@@ -21,6 +21,7 @@
             <li><a href="/app/create.php">Add nota</a></li>
             <li><a href="/app/select.php">Ver notas</a></li>
             <li><a href="/login/cadastra_user.php">Cadastrar usuário</a></li>
+            <li><a href="/login/change_password.php">Alterar senha</a></li>
         </ul>
     </nav>
 </body>
