@@ -21,8 +21,6 @@ $erros = [] ;
 <?php exit() ?>
 <?php endif; ?> 
     
-        
-
 <?php
 if(empty($erros)) {
     deleteNote($conexao, $id);

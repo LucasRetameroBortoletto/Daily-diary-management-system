@@ -13,19 +13,12 @@ if(!filter_var($id , FILTER_VALIDATE_INT)) {
     $erros[] = "Não foi possivel encontrar este id:" . $id;
 }
 
-
 if(empty($erros)) {
     try {
-        $sql = "SELECT id, title, note FROM diary WHERE id = :id";
-        $stmt = $conexao -> prepare($sql);
-        $stmt -> bindParam(":id",$id);
-        $stmt -> execute();
-        $note = $stmt -> fetch(PDO::FETCH_ASSOC);
+    $note = selectWhereNote($conexao, $id);
 }   catch (PDOException $e) {
-        $erros[] = "O banco de dados não conseguiu executar o pedido: " . $e->getMessage();
-                
+        $erros[] = "O banco de dados não conseguiu executar o pedido: " . $e->getMessage();                
     }
-
 }
 
 ?>

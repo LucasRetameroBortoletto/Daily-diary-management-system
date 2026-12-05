@@ -59,4 +59,13 @@ function createNote($conexao, $title, $note) {
         $stmt -> bindParam(":note", $note);
         $stmt -> execute();
 }
+
+function selectWhereNote($conexao, $id) {
+        $sql = "SELECT id, title, note FROM diary WHERE id = :id";
+        $stmt = $conexao -> prepare($sql);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
+        $note = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $note;
+}
 ?>

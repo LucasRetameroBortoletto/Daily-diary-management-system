@@ -16,7 +16,7 @@ $sucesso = '';
             if(mb_strlen($title) < 3 || mb_strlen($title) > 120) {
                 $erros[] = "Adicione um titulo válido"; 
             }
-            if(mb_strlen($note) < 2) {
+            if(mb_strlen($note) < 1) {
                 $erros[] = "Adicione uma nota";
             }
         if(empty($erros)) {
