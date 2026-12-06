@@ -45,7 +45,7 @@ $sucesso = '';
         <?php endforeach; ?>
     <?php if(!empty($sucesso)): ?>
     <p><strong><?= $sucesso; ?></strong></p>
-    <a href="/app/select.php">Ir para notas</a>
+    <a href="/select.php">Ir para notas</a>
     <?php $note='';$title=''; ?>
     <br><br>
     <?php endif; ?>
@@ -61,7 +61,7 @@ $sucesso = '';
 
     <?php if(empty($erros) && empty($sucesso)): ?>
         <br><br>
-        <a href="/app/select.php">Voltar para notas</a>
+        <a href="/select.php">Voltar para notas</a>
     <?php endif; ?>
     <br><br>
     <a href="/index.php">Voltar para home</a>

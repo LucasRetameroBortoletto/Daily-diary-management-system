@@ -15,7 +15,7 @@ class DiaryRepository implements DiaryInterface {
 
     public function checkId($id): bool //verifica se o id existe
     {
-        $sql = "SELECT EXISTS (SELECT 1 FROM diary WHERE id = :id";
+        $sql = "SELECT EXISTS (SELECT 1 FROM diary WHERE id = :id)";
         $stmt = $this->conn -> prepare($sql);
         $stmt -> bindParam(":id",$id);
         $stmt -> execute();
