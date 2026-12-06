@@ -30,7 +30,7 @@ class UsersRepository implements UsersInterface {
         $stmt -> bindParam(":username",$username);
         $stmt -> execute();
         $checkUser = $stmt -> fetch(PDO::FETCH_ASSOC);
-        return $checkUser;
+        return (bool) $checkUser;
     }
     public function changPassword($id, $objeto): void
     {
