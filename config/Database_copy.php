@@ -8,9 +8,9 @@ class Database {
         if(!isset(self::$conn)) {
             try {
             self::$conn = new PDO(
-                "pgsql:host=;port=5432;dbname=",
-                '',
-                '       ',
+                "pgsql:host=SEUIPAQUI;port=5432;dbname=NOMEDODBAQUI",
+                'USER',
+                'PASS',
                 [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
                 ]
