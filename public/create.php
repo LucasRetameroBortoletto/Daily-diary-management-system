@@ -9,7 +9,6 @@ $sucesso = '';
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
-
         $title = trim((string) $title);
         $note = trim((string) $note);
 

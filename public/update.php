@@ -35,7 +35,7 @@ ini_set('display_errors', 1);
                 $erros[] = "O banco de dados não conseguiu editar a nota: " .       $e->getMessage();
                 
             }
-            
+        
         }
 }
 
@@ -48,7 +48,6 @@ ini_set('display_errors', 1);
         } else {
             try {
             $noteGet = (new DiaryRepository())->selectNote($id);
-
             $title = $noteGet['title'];
             $note = $noteGet['note'];
             } catch (PDOException $e) {
