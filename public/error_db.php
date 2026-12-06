@@ -13,6 +13,6 @@
     <?php $erro = $_SESSION['error_db'] ?? 'Erro desconhecido'; ?>
     <h2><?php echo htmlspecialchars($erro) ?></h2>
     <?php unset($_SESSION['error_db']); ?>
-    <a href="/../index.php">Tentar conexão novamente</a>
+    <a href="/index.php">Tentar conexão novamente</a>
 </body>
 </html>
