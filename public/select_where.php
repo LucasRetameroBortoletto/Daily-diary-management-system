@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../repositories/Diary_Repository.php';
+require_once __DIR__ . '/login/verifica_user.php';
 
 $id = $_GET['id'] ?? '';
 $erros = [];

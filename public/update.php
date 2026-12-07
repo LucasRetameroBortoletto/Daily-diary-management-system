@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/login/verifica_user.php'; ?>
 <?php require_once __DIR__ . '/../repositories/Diary_Repository.php'; ?>
 <?php 
 $id = $_GET['id'] ?? '';

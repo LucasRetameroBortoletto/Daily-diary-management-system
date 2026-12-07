@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/verifica_user.php'; ?>
 <?php
 
 require_once __DIR__ . '/../../repositories/Users_Repository.php';

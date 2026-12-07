@@ -1,8 +1,6 @@
+<?php require_once __DIR__ . '/login/verifica_user.php'; ?>
 <?php 
-
 require_once __DIR__. '/../repositories/Diary_Repository.php';
-
-
 
 $notes = [];
     try {
@@ -24,7 +22,7 @@ $notes = [];
     <h1>Daily diary management system </h1>
     <?php if(isset($_SESSION['success'])): ?>
     <h2>
-    --> <?php echo $_SESSION['success']; ?> <--
+    --> <?php echo $_SESSION['success']; ?>
     <?php unset($_SESSION['success']); endif; ?>
     </h2>
     <h2> <a href="/create.php">Adicionar nota</a> </h2>
