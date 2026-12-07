@@ -53,5 +53,11 @@ class UsersRepository implements UsersInterface {
         $stmt -> execute();
     }
 
-
+    public function checkQtdUser(): bool
+    {
+        $sql = "SELECT EXISTS (SELECT 1 FROM users)";
+        $stmt = $this->conn->query($sql);
+        $checkBoll = (bool) $stmt -> fetch(PDO::FETCH_COLUMN);
+        return $checkBoll;
+    }
 }

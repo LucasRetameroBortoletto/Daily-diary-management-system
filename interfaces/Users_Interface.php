@@ -6,4 +6,5 @@ interface UsersInterface {
     public function checkUsers($username): array|false;
     public function changPassword($id, $objeto): void;
     public function createUser($objeto): void;
+    public function checkQtdUser(): bool;
 }

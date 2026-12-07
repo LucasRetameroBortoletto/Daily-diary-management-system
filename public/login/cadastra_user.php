@@ -1,7 +1,14 @@
-<?php 
+<?php require_once __DIR__ . '/../../repositories/Users_Repository.php'; ?>
+<?php $checkUser = (new UsersRepository())->checkQtdUser(); ?> 
+    <?php if(!$checkUser): ?>
+        <script>
+            window.alert("Bem vindo, add um usuario e uma senha para continuar");
+        </script>
+   <?php else: ?>
+    <?php require_once __DIR__ . '/verifica_user.php'; ?>
+   <?php endif; ?>
 
-require_once __DIR__ . '/../../repositories/Users_Repository.php';
-
+<?php
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 $erros = [];

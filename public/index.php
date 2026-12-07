@@ -1,4 +1,14 @@
-<?php require_once __DIR__ . '/../config/Database.php';?>
+<?php require_once __DIR__ . '/../repositories/Users_Repository.php'; ?>
+<?php $checkUser = (new UsersRepository())->checkQtdUser(); 
+    if(!$checkUser)
+    {
+        header("Location: /login/cadastra_user.php");
+        exit();
+    } else {
+        require_once __DIR__ . '/login/verifica_user.php';
+    }
+
+?>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
