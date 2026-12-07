@@ -3,7 +3,7 @@
 
 interface UsersInterface {
     public function fetchPassword($id): array;
-    public function checkUsers($username): bool;
+    public function checkUsers($username): array|false;
     public function changPassword($id, $objeto): void;
     public function createUser($objeto): void;
 }

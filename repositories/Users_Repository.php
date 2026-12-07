@@ -23,14 +23,14 @@ class UsersRepository implements UsersInterface {
         $fetchPassword = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $fetchPassword['password'] ?? false;
     }
-    public function checkUsers($username): bool //usada para testar se o username ja está em uso [traz o username do usuario]
+    public function checkUsers($username): array|false //usada para testar se o username ja está em uso [traz o username do usuario]
     {
-        $sql = "SELECT username FROM users WHERE username=:username";
+        $sql = "SELECT id, password, username FROM users WHERE username=:username";
         $stmt = $this->conn->prepare($sql);
         $stmt -> bindParam(":username",$username);
         $stmt -> execute();
         $checkUser = $stmt -> fetch(PDO::FETCH_ASSOC);
-        return (bool) $checkUser;
+        return $checkUser;
     }
     public function changPassword($id, $objeto): void
     {
