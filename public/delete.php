@@ -9,8 +9,9 @@ $erros = [] ;
     </script>
     <?php exit(); ?>
 <?php elseif(!(new DiaryRepository())->checkId($id)): ?>
-    <script>window.alert("Não foi possivel encontrar este id");
-            window.location.href = "/select.php";
+    <script>
+    window.alert("Não foi possivel encontrar este id");
+    window.location.href = "/select.php";
     </script>
 <?php exit() ?>
 <?php endif; ?> 
@@ -18,6 +19,9 @@ $erros = [] ;
 <?php
 if(empty($erros)) {
    (new DiaryRepository())->deleteNote($id);
+    $_SESSION['success'] = "Nota excluida com sucesso";
+    header("Location: /select.php");
+    exit();
 }
 
 ?>

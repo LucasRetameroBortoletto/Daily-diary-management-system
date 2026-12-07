@@ -4,7 +4,6 @@
 $title = $_POST['title'] ?? '';
 $note = $_POST['note'] ?? '';
 $erros = []; //zera e cria a array erros
-$sucesso = '';
 
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -22,8 +21,10 @@ $sucesso = '';
         if(empty($erros)) {
             try {
                 $Diary = new Diary($title,$note); //instanciando Diary;
-                (new DiaryRepository())->createNote($Diary); 
-                $sucesso = 'Nota add com sucesso';
+                (new DiaryRepository())->createNote($Diary);
+                $_SESSION['success'] = "Nota criada com sucesso";
+                header("Location: /select.php");
+                exit();
             }catch (PDOException $e) {
                 $erros[] = "O banco de dados não conseguiu registrar a nota: " . $e->getMessage();    
             }        
@@ -42,12 +43,6 @@ $sucesso = '';
     <?php foreach ($erros as $erro): ?>
         <p><?= htmlspecialchars($erro) ?></p>
         <?php endforeach; ?>
-    <?php if(!empty($sucesso)): ?>
-    <p><strong><?= $sucesso; ?></strong></p>
-    <a href="/select.php">Ir para notas</a>
-    <?php $note='';$title=''; ?>
-    <br><br>
-    <?php endif; ?>
     <form action="" method="POST">
     <label for="title">Titulo</label>
     <input type="text" name="title" id="title" value="<?= htmlspecialchars($title); ?>" required>
@@ -58,7 +53,7 @@ $sucesso = '';
 
     </form>
 
-    <?php if(empty($erros) && empty($sucesso)): ?>
+    <?php if(empty($erros) && empty($_SESSION['success'])): ?>
         <br><br>
         <a href="/select.php">Voltar para notas</a>
     <?php endif; ?>

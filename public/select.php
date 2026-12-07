@@ -22,6 +22,11 @@ $notes = [];
 </head>
 <body>
     <h1>Daily diary management system </h1>
+    <?php if(isset($_SESSION['success'])): ?>
+    <h2>
+    --> <?php echo $_SESSION['success']; ?> <--
+    <?php unset($_SESSION['success']); endif; ?>
+    </h2>
     <h2> <a href="/create.php">Adicionar nota</a> </h2>
     <h2> <a href="/index.php">Voltar para home</a> </h2>
     <h3>Notas: </h3>

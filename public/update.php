@@ -2,7 +2,6 @@
 <?php 
 $id = $_GET['id'] ?? '';
 $erros = []; //zera e cria a array erros
-$sucesso = '';
 ini_set('display_errors', 1);
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $title = $_POST['title'] ?? '';
@@ -30,7 +29,9 @@ ini_set('display_errors', 1);
             try {
                 $objeto = new Diary($title,$note);
                 (new DiaryRepository())->updateNote($id,$objeto);
-                $sucesso = 'Nota editada com sucesso';
+                $_SESSION['success'] = "Nota editada com sucesso ID:". $id ;
+                header("Location: /select.php");
+                exit();
             } catch (PDOException $e) {
                 $erros[] = "O banco de dados não conseguiu editar a nota: " .       $e->getMessage();
                 
@@ -73,10 +74,6 @@ ini_set('display_errors', 1);
     <?php if(!empty($erros)): ?>
         <a href="/select.php">Voltar para notas</a>
     <?php endif; ?>
-    <?php if(!empty($sucesso)): ?>
-    <p><?= $sucesso; ?></p>
-    <a href="/select.php">Voltar para notas</a>
-    <?php endif; ?>
     <p>id: <?= htmlspecialchars($id) ?></p>
     <form action="" method="POST">
     <label for="title">Titulo</label>
@@ -89,7 +86,7 @@ ini_set('display_errors', 1);
 
     </form>
 
-    <?php if(empty($erros) && empty($sucesso)): ?>
+    <?php if(empty($erros) && empty($_SESSION['success'])): ?>
         <br><br>
         <a href="/select.php">Voltar para notas</a>
     <?php endif; ?>
