@@ -4,6 +4,7 @@
         <script>
             window.alert("Bem vindo, add um usuario e uma senha para continuar");
         </script>
+    <?php $_SESSION['primeiroAcesso']=true; ?>
    <?php else: ?>
     <?php require_once __DIR__ . '/verifica_user.php'; ?>
    <?php endif; ?>
@@ -35,6 +36,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $newUser = new Users($username,$hash_password);
                 (new UsersRepository())->createUser($newUser);
+                if(isset($_SESSION['primeiroAcesso']))
+                    {
+                        $_SESSION['primeiroLogin'] = "Conta criada faça login para continuar";
+                        header("Location: /login/login.php");
+                        exit(); 
+                    }
 
                 $sucesso = "Usuário criado com sucesso";
             }   catch (PDOException $e) {

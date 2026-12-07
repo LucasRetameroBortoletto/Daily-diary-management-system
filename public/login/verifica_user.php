@@ -1,6 +1,6 @@
 <?php 
 
-require_once __DIR__ . '/../../config/Database.php';
+session_start();
 
 $user_login = $_SESSION['user_info'] ?? null;
 

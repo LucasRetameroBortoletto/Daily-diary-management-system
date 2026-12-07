@@ -53,7 +53,7 @@ class UsersRepository implements UsersInterface {
         $stmt -> execute();
     }
 
-    public function checkQtdUser(): bool
+    public function checkQtdUser(): bool //retorna apenas se existe algum cadastro de usuarios no banco de dados
     {
         $sql = "SELECT EXISTS (SELECT 1 FROM users)";
         $stmt = $this->conn->query($sql);

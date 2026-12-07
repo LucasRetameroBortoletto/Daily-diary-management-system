@@ -1,5 +1,5 @@
 <?php 
-require_once __DIR__ . '/../database/config.php';
+session_start();
 
 if(isset($_SESSION['user_info'])) {
     $_SESSION['user_info'] = [];

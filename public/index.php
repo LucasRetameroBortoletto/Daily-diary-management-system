@@ -29,7 +29,7 @@
     <h1>Daily diary management system </h1>
     <nav>
         <ul>
-            <li><a href="/logout.php">Logout</a></li>
+            <li><a href="/login/logout.php">Logout</a></li>
             <li><a href="/create.php">Add nota (implementado)</a></li>
             <li><a href="/select.php">Ver notas (implementado)</a></li>
             <li><a href="/login/cadastra_user.php">Cadastrar usuário</a></li>

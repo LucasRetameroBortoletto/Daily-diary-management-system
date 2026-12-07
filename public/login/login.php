@@ -7,7 +7,18 @@ $password = $_POST['password'] ?? '';
 $erros = [];
 
 $username = trim($username);
+?>
 
+<?php if($_SERVER['REQUEST_METHOD'] === 'GET'): ?> 
+    <?php if(isset($_SESSION['primeiroLogin'])): ?> 
+        <script>
+            window.alert("<?= $_SESSION['primeiroLogin']; ?>")
+        </script>
+    <?php unset($_SESSION['primeiroLogin']); unset($_SESSION['primeiroAcesso']); ?>
+<?php endif ?>
+<?php endif ?>
+
+<?php
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $checkUser = (new UsersRepository())->checkUsers($username);
 
