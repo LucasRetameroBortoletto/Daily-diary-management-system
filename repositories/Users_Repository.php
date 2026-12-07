@@ -14,7 +14,7 @@ class UsersRepository implements UsersInterface {
         $this->conn = Database::getConn(); 
     }
 
-    public function fetchPassword($id): array //retorna a senha do usuario
+    public function fetchPassword($id): string|false //retorna a senha do usuario
     {
         $sql = "SELECT password FROM users WHERE id=:id";
         $stmt = $this->conn->prepare($sql);

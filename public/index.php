@@ -30,8 +30,8 @@
     <nav>
         <ul>
             <li><a href="/login/logout.php">Logout</a></li>
-            <li><a href="/create.php">Add nota (implementado)</a></li>
-            <li><a href="/select.php">Ver notas (implementado)</a></li>
+            <li><a href="/create.php">Add nota</a></li>
+            <li><a href="/select.php">Ver notas</a></li>
             <li><a href="/login/cadastra_user.php">Cadastrar usuário</a></li>
             <li><a href="/login/change_password.php">Alterar senha</a></li>
         </ul>
