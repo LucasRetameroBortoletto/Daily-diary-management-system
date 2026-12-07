@@ -28,11 +28,10 @@ $notes = [];
     <h2> <a href="/create.php">Adicionar nota</a> </h2>
     <h2> <a href="/index.php">Voltar para home</a> </h2>
     <h3>Notas: </h3>
-
-
     <?php foreach($notes as $n): ?>
+        <?php $date = new DateTime($n['updated_at']);?>
         <hr>
-        <p>ID: <?= htmlspecialchars($n['id']); ?></p>
+        <p>ID: <?= htmlspecialchars($n['id']) . " | " ?>Data: <?= htmlspecialchars($date->format('d/m/Y H:i')); ?></p>
         <p>Titulo: <?= htmlspecialchars($n['title']); ?></p>
         <p>Nota: <?= htmlspecialchars(mb_strimwidth($n['note'], 0 , 50 , "...")); ?></p>
         <form action="/delete.php" method="post">

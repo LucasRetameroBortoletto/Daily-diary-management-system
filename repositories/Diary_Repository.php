@@ -37,7 +37,7 @@ class DiaryRepository implements DiaryInterface {
     }
     public function updateNote($id, $Diary): void
     {
-        $sql = "UPDATE diary SET title=:title,note=:note WHERE id=:id";
+        $sql = "UPDATE diary SET title=:title,note=:note,updated_at=NOW() WHERE id=:id";
         $stmt = $this->conn->prepare($sql);
         
         $title = $Diary->getTitle();
@@ -67,7 +67,7 @@ class DiaryRepository implements DiaryInterface {
     }
     public function selectAllNotes(): array
     {
-        $sql = "SELECT * FROM diary";
+        $sql = "SELECT * FROM diary ORDER BY updated_at DESC";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
         $selectAllNotes = $stmt -> fetchAll(PDO::FETCH_ASSOC);
