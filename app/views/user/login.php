@@ -13,12 +13,14 @@
 </head>
 <body>
     <h1>Logar usuário</h1>
+    <?php if(isset($erros)): ?>
     <?php foreach ($erros as $e): ?>
         <p><?= htmlspecialchars($e) ?></p>
     <?php endforeach; ?>
+    <?php endif; ?>
     <form action="" method="POST">
         <label for="username" id="username" name="username">Username: </label>
-            <input type="text" name="username" id="username" value="<?= htmlspecialchars($username); ?>" required>
+            <input type="text" name="username" id="username" required>
         
         <label for="password" name="password" id="password">Password: </label>
             <input type="password" name="password" id="password" required>

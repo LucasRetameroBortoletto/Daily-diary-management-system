@@ -72,18 +72,11 @@ class userController extends Controller
         $username = $_POST['username'] ?? '';
         $password = $_POST['password'] ?? '';
         $erros = [];
-        $dados = [];
         $username = trim($username);
 
         if($_SERVER['REQUEST_METHOD'] === 'POST') 
         {
-            $dados = [
-                "username"=>$username,
-                "password"=>$password
-
-            ];
-
-                $userInfo=(new User())->checkUser($dados);
+                $userInfo=(new User())->checkUser($username);
 
                 if(password_verify($password,$userInfo['password']) && $username == $userInfo['username']) 
                 {
@@ -94,22 +87,22 @@ class userController extends Controller
                 {
                     $erros[] = "Usuário ou senha incorretos";
                 }
-        } else
-        {
-            
-        }
+        } 
+
+        $dados = [
+            "erros"=>$erros
+        ];
+
+        $this->carregarTemplate('/user/login', $dados);
         
+    }
+
+    public function logout()
+    {
+        $this->carregarTemplate('/user/logout');
     }
 
 
 
 }
 
-
-
-
-
-
-
-
-}

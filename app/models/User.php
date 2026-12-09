@@ -32,5 +32,16 @@ class User
         return $checkBoll;
     }
 
+    public function checkUser($username): array|false 
+    {
+        $sql = "SELECT id, password, username FROM users WHERE username=:username";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":username",$username);
+        $stmt -> execute();
+        $checkUser = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $checkUser;
+
+    }
+
 
 }

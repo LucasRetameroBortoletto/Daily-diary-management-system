@@ -16,10 +16,10 @@
 <body>
     <nav>
         <ul>
-            <li><a href="/login/logout">Logout</a></li>
+            <li><a href="/user/logout">Logout</a></li>
             <li><a href="/notas/criar">Add nota</a></li>
             <li><a href="/notas/exibirNotas">Ver notas</a></li>
-            <li><a href="/login/alterarSenha">Alterar senha</a></li>
+            <li><a href="/user/alterarSenha">Alterar senha</a></li>
         </ul>
     </nav>
 </body>
