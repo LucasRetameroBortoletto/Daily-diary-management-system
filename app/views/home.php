@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <p>Esta é a pagina principal do site</p>
+    
 </body>
 </html>

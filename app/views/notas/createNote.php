@@ -22,6 +22,8 @@
     </form>
 
     <br><br>
+        <a href="/notas/exibirNotas">Voltar para notas</a>
+    <br><br>
     <a href="/index.php">Voltar para home</a>
 </body>
 </html>

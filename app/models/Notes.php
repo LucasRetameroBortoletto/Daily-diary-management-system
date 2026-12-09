@@ -35,7 +35,7 @@ class Notes {
         return $selectAllNotes;
     }
 
-    public function update($id,$dados): void 
+    public function update($id,$dados): void //editar
     {
         $sql = "UPDATE diary SET title=:title,note=:note,updated_at=NOW() WHERE id=:id";
         $stmt = $this->conn->prepare($sql);
@@ -49,7 +49,7 @@ class Notes {
         $stmt->execute();
     }
 
-    public function selectNote($id): array | false
+    public function selectNote($id): array | false //usado para verificar se o id existe ou para verNota completa
     {
         $sql = "SELECT id,title,note FROM diary WHERE id=:id";
         $stmt = $this->conn->prepare($sql);
@@ -57,6 +57,14 @@ class Notes {
         $stmt -> execute();
         $selectNote = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $selectNote;
+    }
+
+    public function deleteNote($id): void 
+    {
+        $sql = "DELETE FROM diary WHERE id=:id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
     }
 
 }

@@ -18,11 +18,11 @@
         <p>ID: <?= htmlspecialchars($n['id']) . " | " ?>Data: <?= htmlspecialchars($date->format('d/m/Y H:i')); ?></p>
         <p><strong>Titulo: <?= htmlspecialchars($n['title']); ?></strong></p>
         <p>Nota: <?= htmlspecialchars(mb_strimwidth($n['note'], 0 , 50 , "...")); ?></p>
-        <form action="/delete.php" method="post">
+        <form action="/notas/excluir" method="post">
             <input type="hidden" name="id" value="<?= htmlspecialchars($n['id']); ?>">
             <button type="submit" onclick="return window.confirm('Deseja memo excluir essa nota?')">Excluir</button>
         </form>
-        <a href="/select_where.php?id=<?= htmlspecialchars($n['id']); ?>" >Ver nota</a>
+        <a href="/notas/verNota/<?= htmlspecialchars($n['id']); ?>" >Ver nota</a>
         <a href="/notas/editar/<?= htmlspecialchars($n['id']); ?>">Editar</a>
     <?php endforeach ?>
 </body>

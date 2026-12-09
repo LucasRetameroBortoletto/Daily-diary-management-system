@@ -44,8 +44,8 @@ class notasController extends Controller
         $this->carregarTemplate('notas/createNote',$dados);
     }
 
-
-    public function exibirNotas() //relatorio de todas as notas
+    //relatorio de todas as notas
+    public function exibirNotas() 
     {   
         $dados = [] ;
         try 
@@ -59,6 +59,7 @@ class notasController extends Controller
         $this->carregarTemplate('notas/exibirNotas',['dados'=> $dados]); //como o extract só desempacota o primeiro nivel do array, podemos colocar dados (array) dentro de outro array, assim nas views $dados continua sendo um array completo
     }
 
+    
     public function editar($id)
     {   
         $title = $_POST['title'] ?? '';
@@ -152,6 +153,69 @@ class notasController extends Controller
         $this->carregarTemplate('/notas/editar', $dados);
     }
 
+
+    public function verNota($id)
+    {
+        $erros = [];
+        $dados = [];
+
+        //Verifica id
+        if(!filter_var($id , FILTER_VALIDATE_INT)) 
+        {
+            $erros[] = "Este id não é válido (string,float...)-->edição id:". $id;
+        } else if(!(new Notes())->selectNote($id)) 
+        {
+            $erros[] = "Não foi possivel encontrar este id:" . $id. "-->edição";
+        }
+
+        if(empty($erros)) 
+        {
+            try 
+            {
+            $dados = (new Notes())->selectNote($id);
+            }catch (PDOException $e) 
+            {
+                $erros[] = "O banco de dados não conseguiu executar o pedido: " . $e->getMessage();                
+            }
+        }
+
+        $this->carregarTemplate('/notas/verNota', $dados);
+    }
+
+
+    public function excluir() //exlcuir não possui uma tela propia, apenas pode ser acessado por "exibirNotas"
+    {
+        $id = $_POST['id'] ?? '';
+        $erros = [];
+
+        //Verifica id
+        if(!filter_var($id , FILTER_VALIDATE_INT)) 
+        {
+            $_SESSION['success'] = "Este id não é válido (string,float...)-->edição id:". $id;
+            header("Location: /notas/exibirNotas");
+            exit();
+        } else if(!(new Notes())->selectNote($id)) 
+        {   
+            $_SESSION['success'] = "Não foi possivel encontrar este id:" . $id. "-->edição";
+            header("Location: /notas/exibirNotas");
+            exit();
+            
+        } else 
+        {   
+            try
+            {
+            (new Notes())->deleteNote($id);
+            $_SESSION['success'] = "Nota excluida com sucesso";
+            header("Location: /notas/exibirNotas");
+            exit();
+            } catch (PDOException $e)
+            {
+                $_SESSION['success'] = "O banco de dados não conseguiu executar o pedido: " . $e->getMessage();
+            }
+        }
     
+    }
+
+
 
 }
