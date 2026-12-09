@@ -1,0 +1,82 @@
+<?php 
+class userController extends Controller 
+{
+
+    public function cadastraUser()
+    {
+        $username = $_POST['username'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $dados = [];
+        $erros = [];
+        $username = trim($username);
+
+        if((new User())->userExists())
+        {
+            $_SESSION['success'] = "Um usuário já está cadastrado, faça login para acessar as anotações";
+            header("Location: /user/login");
+            exit();
+        }
+
+        if($_SERVER['REQUEST_METHOD'] === 'POST') 
+        {
+
+            if(mb_strlen($username) < 5 || mb_strlen($username) > 120) 
+            {
+                $erros[] = "O usuário precisa conter entre 5 e 120 caracteres";
+            } else if(mb_strlen($password) < 5 ) 
+            {
+                $erros[] = "A senha precisa conter ao minímo 5 caracteres";
+            }
+
+                if(empty($erros)) 
+                {
+                    $hash_password = password_hash($password, PASSWORD_DEFAULT);
+                    $dados = [
+                        "hash_password"=>$hash_password,
+                        "username"=>$username
+                    ];
+
+                    try 
+                    {
+                        (new User())->createUser($dados);
+                        if($_SESSION['primeiroAcesso'])
+                        {
+                            $_SESSION['success'] = "Conta criada faça login para continuar";
+                            header("Location: /user/login");
+                                exit(); 
+                        }
+
+                    }catch (PDOException $e) 
+                    {
+                        $erros[] = "O banco de dados não conseguiu executar o pedido" . $e->getMessage();
+                    }
+           
+           
+                } else
+                {
+                    $dados = [
+                        "username"=>$username,
+                        "erros"=>$erros
+                    ];
+                }
+        }
+
+        $this->carregarTemplate('/user/cadastraUser', $dados);
+
+
+    }
+
+
+    public function login()
+    {
+        $this->carregarTemplate('/user/login');
+    }
+
+
+
+
+
+
+
+
+}

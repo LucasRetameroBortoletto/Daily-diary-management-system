@@ -10,4 +10,8 @@
 
 ## login/
 
-> planejando
+- alterarSenha
+-alterarUserName
+-logout
+-login
+-cadastraUser (apenas primeiro acesso)
