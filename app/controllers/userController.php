@@ -69,8 +69,41 @@ class userController extends Controller
 
     public function login()
     {
-        $this->carregarTemplate('/user/login');
+        $username = $_POST['username'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $erros = [];
+        $dados = [];
+        $username = trim($username);
+
+        if($_SERVER['REQUEST_METHOD'] === 'POST') 
+        {
+            $dados = [
+                "username"=>$username,
+                "password"=>$password
+
+            ];
+
+                $userInfo=(new User())->checkUser($dados);
+
+                if(password_verify($password,$userInfo['password']) && $username == $userInfo['username']) 
+                {
+                    $_SESSION['user_info'] = $userInfo;
+                    header("Location: /home/index");
+                    exit();
+                } else 
+                {
+                    $erros[] = "Usuário ou senha incorretos";
+                }
+        } else
+        {
+            
+        }
+        
     }
+
+
+
+}
 
 
 
