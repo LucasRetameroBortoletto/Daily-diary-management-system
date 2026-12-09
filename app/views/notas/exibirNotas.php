@@ -6,7 +6,6 @@
     <title>Diary home</title>
 </head>
 <body>
-    <h1>Daily diary management system </h1>
     <?php if(isset($_SESSION['success'])): ?>
     <h2> --> <?php echo $_SESSION['success']; ?> <-- </h2>
     <?php unset($_SESSION['success']); endif; ?>
@@ -24,7 +23,7 @@
             <button type="submit" onclick="return window.confirm('Deseja memo excluir essa nota?')">Excluir</button>
         </form>
         <a href="/select_where.php?id=<?= htmlspecialchars($n['id']); ?>" >Ver nota</a>
-        <a href="/update.php?id=<?= htmlspecialchars($n['id']); ?>">Editar</a>
+        <a href="/notas/editar/<?= htmlspecialchars($n['id']); ?>">Editar</a>
     <?php endforeach ?>
 </body>
 </html>

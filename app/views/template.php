@@ -7,7 +7,7 @@
 </head>
 <body>
     <!-- Cabeçalho -->
-
+     <h1>Daily diary management system </h1>
     <?php $this->carregarViewNoTemplate($nomeView, $dadosModel); ?>
 </body>
 </html>

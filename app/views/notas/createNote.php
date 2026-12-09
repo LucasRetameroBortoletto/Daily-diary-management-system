@@ -6,7 +6,7 @@
     <title>Create</title>
 </head>
 <body>
-    <p>Adicionar nota: </p>
+    <h2>Adicionar nota: </h2>
     <?php foreach ($erros as $erro): ?>
         <p><?= htmlspecialchars($erro) ?></p>
         <?php endforeach; ?>
