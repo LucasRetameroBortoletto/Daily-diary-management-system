@@ -15,7 +15,7 @@ class Core {
         $parametros=array();//declarando $parametros para evitar Warning em call_user_func_array
 
                                 
-        if(isset($_GET['pag'])) //verificando se a url está vazia
+        if(isset($_GET['pag'])) //verificando se a url possui algo
         {
             $url = $_GET['pag']; //captura oque vem depois do dominio 
         }
@@ -48,8 +48,16 @@ class Core {
 
         } else //www.sitex.com/
         {
-            $controller = 'error'.'Controller'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina de erro do site
-            $metodo = 'errorUrl';
+            if(isset($_SESSION['user_info']))
+            {
+                $controller = 'home'.'Controller'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina de erro do site
+                $metodo = 'index';
+            }else //se o usuario nao estiver logado, é automaticamente redirecionado para tela de login
+            {
+                $controller = 'user'.'Controller';
+                $metodo = 'login';
+            }
+            
         }
 
         //verificando se o caminho e o metodo passado na url realmente existe {Tratando erro}
