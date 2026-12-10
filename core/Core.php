@@ -48,20 +48,26 @@ class Core {
 
         } else //www.sitex.com/
         {
-            $controller = 'home'.'Controller'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina home do site
-            $metodo = 'index';
+            $controller = 'error'.'Controller'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina de erro do site
+            $metodo = 'errorUrl';
         }
 
         //verificando se o caminho e o metodo passado na url realmente existe {Tratando erro}
         $caminho = 'diario-MVC-MAIN/controllers/'.$controller.'php';
         if(!file_exists($caminho) && !method_exists($controller,$metodo))
         {
-            $controller = 'homeController'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina home do site
-            $metodo = 'index';
+            $controller = 'errorController'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina home do site
+            $metodo = 'errorUrl';
         }
 
-        $c = new $controller; //instanciando a classe[esta é variavel, e muda dependendo da qual o usuario digitar]
-
-        call_user_func_array(array($c,$metodo), $parametros);
+        if(Auth::verifyUser($controller, $metodo)) //verifica se o usuario esta autenticado e tem permissão para prosseguir em determinadas paginas
+        {
+            $c = new $controller; //instanciando a classe[esta é variavel, e muda dependendo da qual o usuario digitar]
+            call_user_func_array(array($c,$metodo), $parametros);
+        } else 
+        {
+            header("Location: /user/login");
+            exit();
+        }
     }
 }

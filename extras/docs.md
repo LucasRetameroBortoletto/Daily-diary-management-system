@@ -5,13 +5,13 @@
 - criar (cria notas) C
 - exibirNotas (para exibir todas as notas) C
 - verNota (mostra um nota completa [especifica]) C
-- deletar (deleta uma nota, acessado apenas pelo relatorio [POST])
+- deletar (deleta uma nota, acessado apenas pelo relatorio [POST]) C
 - editar (Para edição de notas) C
 
 ## login/
 
-- alterarSenha
--alterarUserName
--logout
--login
--cadastraUser (apenas primeiro acesso)
+-alterarSenha (futuramente)
+-alterarUserName (futuramente)
+-logout C
+-login C 
+-cadastraUser C

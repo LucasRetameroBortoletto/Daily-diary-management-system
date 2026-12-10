@@ -10,4 +10,6 @@ Class homeController extends Controller
 
         $this->carregarTemplate('home');
     }
+
+
 }

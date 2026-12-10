@@ -74,20 +74,28 @@ class userController extends Controller
         $erros = [];
         $username = trim($username);
 
-        if($_SERVER['REQUEST_METHOD'] === 'POST') 
+        try 
         {
-                $userInfo=(new User())->checkUser($username);
+            if($_SERVER['REQUEST_METHOD'] === 'POST') 
+            {
+                    $userInfo=(new User())->checkUser($username);
 
-                if(password_verify($password,$userInfo['password']) && $username == $userInfo['username']) 
-                {
-                    $_SESSION['user_info'] = $userInfo;
-                    header("Location: /home/index");
-                    exit();
-                } else 
-                {
-                    $erros[] = "Usuário ou senha incorretos";
-                }
-        } 
+                    if(password_verify($password,$userInfo['password']) && $username == $userInfo['username']) 
+                    {
+                        $_SESSION['user_info'] = $userInfo;
+                        header("Location: /home/index");
+                        exit();
+                    } else 
+                    {
+                        $erros[] = "Usuário ou senha incorretos";
+                    }
+            } 
+        }catch(PDOException $e)
+        {
+            $_SESSION['errorDb'] = "Erro: ". $e->getMessage();
+            header("Location: /error/errorDb");
+            exit();
+        }
 
         $dados = [
             "erros"=>$erros
