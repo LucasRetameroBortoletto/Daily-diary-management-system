@@ -14,17 +14,19 @@
     <?php endif; ?>
     <form action="" method="POST">
         <label for="username" id="username" name="username">Username: </label>
-            <input type="text" name="username" id="username" value="<?= htmlspecialchars($username); ?>" required>
+            <input type="text" name="username" id="username" required>
         
         <label for="password" name="password" id="password">Password: </label>
             <input type="password" name="password" id="password" required>
         
         <button type="submit">Cadastrar</button>
         <br><br>
-        <a href="/index.php">Voltar para home</a>
     </form>
 </body>
 </html>
 <script>
+    <?php if(!isset($erros)): ?>
     window.alert("Seja bem vindo, crie um usuário para prosseguir");
+    <?php $_SESSION['primeiroAcesso']=true; ?>
+    <?php endif; ?>
 </script>

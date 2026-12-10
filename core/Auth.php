@@ -8,7 +8,7 @@ class Auth
     public static function verifyUser($controller,$metodo): bool
     {
         $public = [
-            "homeController" => ["errorDb", "errorUrl"],
+            "errorController" => ["errorDb", "errorUrl"],
             "userController" => ["login", "cadastraUser","logout"]
         ];
 

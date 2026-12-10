@@ -24,6 +24,6 @@
     <br><br>
         <a href="/notas/exibirNotas">Voltar para notas</a>
     <br><br>
-    <a href="/index.php">Voltar para home</a>
+    <a href="/home/index">Voltar para home</a>
 </body>
 </html>

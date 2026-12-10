@@ -41,9 +41,9 @@ class userController extends Controller
                         (new User())->createUser($dados);
                         if($_SESSION['primeiroAcesso'])
                         {
-                            $_SESSION['success'] = "Conta criada faça login para continuar";
                             header("Location: /user/login");
-                                exit(); 
+                            unset($_SESSION['primeiroAcesso']);
+                            exit(); 
                         }
 
                     }catch (PDOException $e) 
@@ -55,7 +55,6 @@ class userController extends Controller
                 } else
                 {
                     $dados = [
-                        "username"=>$username,
                         "erros"=>$erros
                     ];
                 }
@@ -74,13 +73,19 @@ class userController extends Controller
         $erros = [];
         $username = trim($username);
 
+        if(!(new User())->userExists())
+        {
+            header("Location: /user/cadastraUser");
+            exit();
+        }
+
         try 
         {
             if($_SERVER['REQUEST_METHOD'] === 'POST') 
             {
-                    $userInfo=(new User())->checkUser($username);
+                   $userInfo = (new User())->checkUser($username);
 
-                    if(password_verify($password,$userInfo['password']) && $username == $userInfo['username']) 
+                    if ($userInfo && password_verify($password, $userInfo['password'])) 
                     {
                         $_SESSION['user_info'] = $userInfo;
                         header("Location: /home/index");

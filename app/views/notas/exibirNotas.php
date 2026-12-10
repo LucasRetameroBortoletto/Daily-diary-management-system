@@ -10,7 +10,7 @@
     <h2> --> <?php echo $_SESSION['success']; ?> <-- </h2>
     <?php unset($_SESSION['success']); endif; ?>
     <h2> <a href="/notas/criar">Adicionar nota</a> </h2>
-    <h2> <a href="/index.php">Voltar para home</a> </h2>
+    <h2> <a href="/home/index">Voltar para home</a> </h2>
     <h3>Notas: </h3>
     <?php foreach($dados as $n): ?>
         <?php $date = new DateTime($n['updated_at']);?>

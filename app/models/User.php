@@ -40,7 +40,6 @@ class User
         $stmt -> execute();
         $checkUser = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $checkUser;
-
     }
 
 

@@ -6,9 +6,11 @@
     <title>Ver nota</title>
 </head>
 <body>
+    <?php if(isset($erros)): ?>
     <?php foreach ($erros as $e): ?>
         <p><?= htmlspecialchars($e); ?></p>
     <?php endforeach; ?>
+    <?php endif; ?>
 
     <?php if(empty($erros)): ?>
     <span>id: <?= htmlspecialchars($id); ?></span>

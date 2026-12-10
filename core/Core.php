@@ -53,7 +53,7 @@ class Core {
         }
 
         //verificando se o caminho e o metodo passado na url realmente existe {Tratando erro}
-        $caminho = 'diario-MVC-MAIN/controllers/'.$controller.'php';
+        $caminho = __DIR__ . '/../app/'.$controller.'.php';
         if(!file_exists($caminho) && !method_exists($controller,$metodo))
         {
             $controller = 'errorController'; //quando o caminho é indefinido passamos na instancia um caminho padrao, no caso levando para pagina home do site
