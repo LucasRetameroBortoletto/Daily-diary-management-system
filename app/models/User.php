@@ -43,4 +43,15 @@ class User
     }
 
 
+    public function changeUserInfo($id,$dados,string $tipo): void
+    //usado para alterar senha e nome de usuario, muda conforma o parametro $tipo
+    {
+        $sql = "UPDATE users SET ".$tipo." = :".$tipo." WHERE id = :id";
+        $stmt = $this->conn-> prepare($sql);
+        $stmt -> bindParam(":".$tipo ,$dados);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
+    }
+
+
 }

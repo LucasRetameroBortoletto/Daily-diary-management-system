@@ -1,5 +1,5 @@
 <?php 
-Class homeController extends Controller
+Class homeController extends Controller //esta é a tela padrão após a realização do login
 {
     public function index() //pagina e classe padrao, são estas obrigatorias de acordo com as regras definidas pelo core.php 
     {
